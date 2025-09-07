@@ -25,13 +25,12 @@ public function contato() {
         }
     }
 
-    public function register() {
+   public function register() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nome = $_POST['nome'] ?? '';
             $email = $_POST['email'] ?? '';
             $senha = $_POST['senha'] ?? '';
             $contacto = $_POST['contacto'] ?? '';
-            $tipo = $_POST['tipo'] ?? 'aluno';
 
             $userModel = new UserModel();
             $error = null;
@@ -41,19 +40,15 @@ public function contato() {
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $error = "Email inválido.";
             } else {
-                // Verifica se o email já existe
                 if ($userModel->emailExists($email)) {
                     $error = "Este email já está registrado.";
                 } else {
-                    // Hash da senha
                     $senha_hash = password_hash($senha, PASSWORD_DEFAULT);
-                    // Cria o usuário
                     $userData = [
                         'nome' => $nome,
                         'email' => $email,
                         'senha' => $senha_hash,
                         'contacto' => $contacto,
-                        'tipo' => $tipo,
                         'status' => 'ativo'
                     ];
                     if ($userModel->create($userData)) {
@@ -64,9 +59,9 @@ public function contato() {
                     }
                 }
             }
-            $this->view('register', ['error' => $error]);
+            $this->view('visitante/register', ['error' => $error]);
         } else {
-            $this->view('register');
+            $this->view('visitante/register');
         }
     }
 

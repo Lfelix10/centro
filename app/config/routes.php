@@ -54,12 +54,7 @@ return [
         'handler' => 'AuthController@logout',
         'middleware' => null
     ],
-    [
-        'method' => 'GET',
-        'path' => '/register',
-        'handler' => 'VisitanteController@register',
-        'middleware' => null
-    ],
+
     [
         'method' => 'POST',
         'path' => '/register',
@@ -86,7 +81,7 @@ return [
     ],
     [
         'method' => 'POST',
-        'path' => '/admin/usuarios',
+        'path' => '/admin/usuarios/novo',
         'handler' => 'AdminController@novoUsuario',
         'middleware' => 'isAdmin'
     ],

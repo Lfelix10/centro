@@ -119,7 +119,7 @@ public function run() {
     }
     
     http_response_code(404);
-    echo "Página não encontrada";
+    require_once BASE_PATH . '/app/views/errors/404.php';
 }
     public function getRoutes() {
         return $this->routes;

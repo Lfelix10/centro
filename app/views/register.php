@@ -18,7 +18,7 @@ $userType = $_SESSION['user_type'] ?? 'visitante'; // Padrão para visitante se 
         <?php if (isset($error)): ?>
             <div class="alert alert-danger"><?php echo $error; ?></div>
         <?php endif; ?>
-        <form method="POST" action="<?php echo BASE_URL; ?>/admin/usuarios">
+        <form method="POST" action="<?php echo BASE_URL; ?>/register">
             <div class="mb-3">
                 <label for="nome" class="form-label">Nome</label>
                 <input type="text" class="form-control" id="nome" name="nome" required>

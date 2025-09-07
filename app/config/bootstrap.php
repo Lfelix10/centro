@@ -25,7 +25,7 @@ spl_autoload_register(function ($class) {
                 return true;
             } else {
                 if (defined('DEBUG') && DEBUG) {
-                    echo "Arquivo não encontrado: $file<br>";
+                    require_once BASE_PATH . '/app/views/errors/404.php';
                 }
             }
         }

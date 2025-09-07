@@ -8,7 +8,7 @@ class AdminModel extends UserModel {
     private $db;
 
     public function __construct() {
-        parent::__construct(); // Chama o construtor do UserModel para inicializar $db
+        parent::__construct(); // Inicializa $db do UserModel
     }
 
     /**

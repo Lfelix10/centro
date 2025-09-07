@@ -22,54 +22,56 @@ public function __construct() {
     }
 
 public function novoUsuario() {
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        $nome = $_POST['nome'] ?? '';
-        $email = $_POST['email'] ?? '';
-        $senha = $_POST['senha'] ?? '';
-        $contacto = $_POST['contacto'] ?? '';
-        $tipo = $_POST['tipo'] ?? 'aluno';
-        $status = $_POST['status'] ?? 'ativo';
+        session_start();
+        $userType = $_SESSION['user_type'] ?? 'visitante';
 
-        if (empty($nome) || empty($email) || empty($senha) || empty($contacto)) {
-            $error = "Todos os campos são obrigatórios.";
-            $this->view('admin/usuarios/novo', ['error' => $error]);
-            return;
-        }
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $nome = $_POST['nome'] ?? '';
+            $email = $_POST['email'] ?? '';
+            $senha = $_POST['senha'] ?? '';
+            $contacto = $_POST['contacto'] ?? '';
+            $tipo = $_POST['tipo'] ?? 'aluno';
+            $status = $_POST['status'] ?? 'ativo';
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $error = "Email inválido.";
-            $this->view('admin/usuarios/novo', ['error' => $error]);
-            return;
-        }
+            if (empty($nome) || empty($email) || empty($senha) || empty($contacto)) {
+                $error = "Todos os campos são obrigatórios.";
+                $this->view('admin/usuarios/novo', ['error' => $error, 'userType' => $userType]);
+                return;
+            }
 
-        if ($this->userModel->emailExists($email)) {
-            $error = "Este email já está registrado.";
-            $this->view('admin/usuarios/novo', ['error' => $error]);
-            return;
-        }
+            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $error = "Email inválido.";
+                $this->view('admin/usuarios/novo', ['error' => $error, 'userType' => $userType]);
+                return;
+            }
 
-        $senha_hash = password_hash($senha, PASSWORD_DEFAULT);
-        $userData = [
-            'nome' => $nome,
-            'email' => $email,
-            'senha' => $senha_hash,
-            'contacto' => $contacto,
-            'tipo' => $tipo,
-            'status' => $status
-        ];
+            if ($this->userModel->emailExists($email)) {
+                $error = "Este email já está registrado.";
+                $this->view('admin/usuarios/novo', ['error' => $error, 'userType' => $userType]);
+                return;
+            }
 
-        if ($this->userModel->create($userData)) {
-            header("Location: " . BASE_URL . "/admin/usuarios");
-            exit;
+            $senha_hash = password_hash($senha, PASSWORD_DEFAULT);
+            $userData = [
+                'nome' => $nome,
+                'email' => $email,
+                'senha' => $senha_hash,
+                'contacto' => $contacto,
+                'tipo' => $tipo,
+                'status' => $status
+            ];
+
+            if ($this->userModel->create($userData)) {
+                header("Location: " . BASE_URL . "/admin/usuarios");
+                exit;
+            } else {
+                $error = "Erro ao criar usuário.";
+                $this->view('admin/usuarios/novo', ['error' => $error, 'userType' => $userType]);
+            }
         } else {
-            $error = "Erro ao criar usuário.";
-            $this->view('admin/usuarios/novo', ['error' => $error]);
+            $this->view('admin/usuarios/novo', ['userType' => $userType]);
         }
-    } else {
-        $this->view('admin/usuarios/novo');
     }
-}
-
 public function editarUsuario($id) {
     $usuario = $this->userModel->findById($id);
 

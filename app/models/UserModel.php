@@ -11,17 +11,28 @@ class UserModel {
         $this->db = Database::getInstance();
     }
 
-    public function create($data) {
+public function create($data) {
         try {
-            // Verifica se é um contexto de visitante (sem sessão de admin)
             session_start();
-            $isVisitor = !isset($_SESSION['user_id']) || (isset($_SESSION['user_type']) && $_SESSION['user_type'] !== 'admin');
+            $userType = $_SESSION['user_type'] ?? 'visitante';
 
-            if ($isVisitor && (!isset($data['tipo']) || $data['tipo'] !== 'aluno')) {
-                $data['tipo'] = 'aluno'; // Força 'aluno' para visitantes
-            } elseif (!isset($data['tipo'])) {
-                $data['tipo'] = 'aluno'; // Fallback padrão se não especificado (exceto para admin)
+            // Determina os tipos permitidos com base no usuário logado
+            $allowedTypes = [];
+            if ($userType === 'admin') {
+                $allowedTypes = ['aluno', 'professor', 'gerente', 'admin'];
+            } elseif ($userType === 'gerente') {
+                $allowedTypes = ['aluno', 'professor'];
+            } elseif ($userType === 'visitante') {
+                $allowedTypes = ['aluno'];
             }
+
+            // Valida ou define o tipo com base nas permissões
+            if (!isset($data['tipo']) || !in_array($data['tipo'], $allowedTypes)) {
+                $data['tipo'] = $allowedTypes[0] ?? 'aluno'; // Usa o primeiro tipo permitido ou 'aluno' como fallback
+            }
+
+            //depuracao
+            error_log("Tentando criar usuário com dados: " . print_r($data, true));
 
             $stmt = $this->db->prepare("INSERT INTO usuarios (nome, email, senha, contacto, tipo, status) VALUES (:nome, :email, :senha, :contacto, :tipo, :status)");
             $stmt->execute([
