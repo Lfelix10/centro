@@ -2,6 +2,11 @@
 
 namespace App\config;
 class Database {
+
+    private $host ="sql303.infinityfree.com";
+    private $userdb ="if0_39859067";
+    private $pass="stTl2SqSUoB";
+    private $dbname="if0_39859067_centro_db";
     private static $instance = null;
     private $pdo;
 
