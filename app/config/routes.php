@@ -18,6 +18,12 @@ return [
         'handler' => 'VisitanteController@contato',
         'middleware' => null
     ],
+[
+        'method' => 'POST',
+        'path' => '/contato',
+        'handler' => 'VisitanteController@contato',
+        'middleware' => null
+    ],
     [
         'method' => 'GET',
         'path' => '/disciplinas',

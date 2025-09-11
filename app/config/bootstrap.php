@@ -9,6 +9,10 @@ ini_set('display_errors', 1);
 defined('BASE_PATH') || define('BASE_PATH', realpath(__DIR__ . '/../..'));
 defined('BASE_URL') || define('BASE_URL', '/Estudante/Centro/public');
 
+//nova adicao
+require_once BASE_PATH . '/vendor/autoload.php';
+
+
 // Configuração do autoloader
 spl_autoload_register(function ($class) {
     $prefixes = [

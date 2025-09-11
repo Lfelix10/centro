@@ -3,6 +3,9 @@ namespace App\Controllers;
 use App\Models\UserModel;
 use App\Core\Controller;
 
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
 class VisitanteController extends Controller {
     public function index() {
         $this->view('home');
@@ -13,17 +16,55 @@ class VisitanteController extends Controller {
     }
 
 public function contato() {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            // Lógica para processar o formulário (exemplo básico)
-            $nome = $_POST['nome'] ?? '';
-            $email = $_POST['email'] ?? '';
-            $mensagem = $_POST['mensagem'] ?? '';
-            // Aqui você pode adicionar código para enviar email ou salvar no banco
-            $this->view('contato', ['success' => 'Mensagem enviada com sucesso!']);
-        } else {
-            $this->view('contato');
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $nome = $_POST['nome'] ?? '';
+        $email = $_POST['email'] ?? '';
+        $mensagem = $_POST['mensagem'] ?? '';
+
+        if (empty($nome) || empty($email) || empty($mensagem)) {
+            $error = "Todos os campos são obrigatórios.";
+            $this->view('contato', ['error' => $error]);
+            return;
         }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $error = "Email inválido.";
+            $this->view('contato', ['error' => $error]);
+            return;
+        }
+
+        $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+
+        try {
+            $mail->isSMTP();
+            $mail->Host = 'smtp.gmail.com';
+            $mail->SMTPAuth = true;
+            $mail->Username = 'levyfelix9@gmail.com';
+            $mail->Password = 'ebbh ftyo dxws fcfm';
+            $mail->SMTPSecure = \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS;
+            $mail->Port = 465;
+
+            $mail->setFrom($email, $nome);
+            $mail->addAddress('levyfelix9@gmail.com', 'Levy Felix');
+            $mail->addReplyTo($email, $nome);
+
+            $mail->isHTML(true);
+            $mail->Subject = "Nova Mensagem de Contato - $nome";
+            $mail->Body = "<p><strong>Nome:</strong> $nome</p><p><strong>Email:</strong> $email</p><p><strong>Mensagem:</strong> $mensagem</p>";
+            $mail->AltBody = "Nome: $nome\nEmail: $email\nMensagem: $mensagem";
+
+            $mail->send();
+            $success = "Mensagem enviada com sucesso! Obrigado";
+            //echo"<script> alert('Em breve receberá resposta no seu Email');</script>";
+            $this->view('contato', ['success' => $success]);
+        } catch (\Exception $e) {
+            $error = "Erro ao enviar a mensagem: {$mail->ErrorInfo}";
+            $this->view('contato', ['error' => $error]);
+        }
+    } else {
+        $this->view('contato');
     }
+}
 
    public function register() {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {

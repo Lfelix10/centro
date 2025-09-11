@@ -1,0 +1,20 @@
+{
+    "name": "lf/centro",
+    "description": "Sistema",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Levy Felix Uate",
+            "email": "levyfelix9@gmail.com"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "phpmailer/phpmailer": "^6.10"
+    }
+}

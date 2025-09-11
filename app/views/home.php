@@ -26,7 +26,7 @@
 <section class="container my-5">
     <div class="row text-center">
         <div class="col-md-4">
-            <div class="feature-card card h-100 p-4">
+            <div class="feature-card card h-100 p-4" style="border: 2px solid #ffc107;">
                 <div class="feature-icon">
                     <i class="fas fa-chalkboard-teacher"></i>
                 </div>
@@ -35,7 +35,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="feature-card card h-100 p-4">
+            <div class="feature-card card h-100 p-4" style="border: 2px solid #ffc107;">
                 <div class="feature-icon">
                     <i class="fas fa-book"></i>
                 </div>
@@ -44,7 +44,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="feature-card card h-100 p-4">
+            <div class="feature-card card h-100 p-4" style="border: 2px solid #ffc107;">
                 <div class="feature-icon">
                     <i class="fas fa-chart-line"></i>
                 </div>
@@ -57,10 +57,11 @@
 
 <!-- Call to Action -->
 <section class="bg-light py-5">
-    <div class="container text-center">
+    <div class="container text-center " style="border: 2px solid #ffc107;">
         <h2 class="mb-4">Pronto para dar o próximo passo?</h2>
         <p class="lead mb-4">Entre em contato conosco e descubra como podemos ajudar você a alcançar seus objetivos.</p>
         <a href="<?php echo BASE_URL; ?>/contato" class="btn btn-primary btn-lg">
             <i class="fas fa-envelope me-1"></i> Fale Conosco
         </a>
-    </section>
+    </div>
+</section>
