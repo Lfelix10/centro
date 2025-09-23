@@ -3,7 +3,7 @@ name: 🚀 Deploy para ProFreeHost
 on:
   push:
     branches:
-      - master   # ou "main" se tua branch principal for main
+      - master   # ou main, se tua branch principal for main
 
 jobs:
   deploy:
@@ -13,11 +13,11 @@ jobs:
       - name: 📥 Checkout do código
         uses: actions/checkout@v3
 
-      - name: 📤 Deploy via FTP
+      - name: 📤 Deploy via FTP (ProFreeHost)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_PATH }}
-          protocol: ftps
+          server: ${{ secrets.PFH_FTP_SERVER }}
+          username: ${{ secrets.PFH_FTP_USERNAME }}
+          password: ${{ secrets.PFH_FTP_PASSWORD }}
+          server-dir: ${{ secrets.PFH_FTP_PATH }}
+          protocol: ftp   # 👈 ProFreeHost funciona melhor com FTP simples
